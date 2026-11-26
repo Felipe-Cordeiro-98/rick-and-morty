@@ -1,4 +1,3 @@
-import HeartIcon from "../assets/icons/heart.svg";
 import SunIcon from "../assets/icons/sun.svg";
 import MoonIcon from "../assets/icons/moon.svg";
 import SmileyIcon from "../assets/icons/smiley.svg";
@@ -19,12 +18,12 @@ import EpisodeCard from "../components/cards/EpisodeCard";
 import LocationCard from "../components/cards/LocationCard";
 import Footer from "../components/Footer";
 
-import { Link } from "react-router";
 import { useCharacters } from "../hooks/useCharacters";
 import { useEpisodes } from "../hooks/useEpisodes";
 import { useLocations } from "../hooks/useLocations";
 import EpisodeCardSkeleton from "../components/cards/EpisodeCardSkeleton";
 import LocationCardSkeleton from "../components/cards/LocationCardSkeleton";
+import Header from "../components/Header";
 
 export default function Home() {
     const { characters, loading: charactersLoading, error: charactersError } = useCharacters();
@@ -34,13 +33,7 @@ export default function Home() {
     return (
         <>
             <div id="hero" className="min-h-screen flex flex-col">
-                <header className="flex justify-between items-center px-6 py-4">
-                    <Link to="/">
-                        <img className="w-50 h-auto" src={Logo} alt="Rick and Morty" />
-                    </Link>
-
-                    <IconLink icon={HeartIcon} text="Lista de favoritos" to="/" className="bg-primary text-white" />
-                </header>
+                <Header />
                 <div className="grow flex border-b-2 border-primary">
                     <div className="grow w-1/2 flex flex-col justify-center items-center">
                         <div>
