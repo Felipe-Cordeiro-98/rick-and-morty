@@ -2,16 +2,15 @@ const dictionary = {
     alive: "Vivo",
     dead: "Morto",
     human: "Humano",
+    alien: "Alienígena",
     male: "Masculino",
     female: "Feminino",
 };
 
 export function characterDictionary(text) {
-    const value = text.toLowerCase();
+    if (!text) return "Desconhecido";
 
-    if (!dictionary[value]) {
-        return "Desconhecido";
-    }
+    const value = text.toLowerCase().trim();
 
-    return dictionary[value];
+    return dictionary[value] ?? "Desconhecido";
 }
