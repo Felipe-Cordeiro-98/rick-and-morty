@@ -25,6 +25,8 @@ import EpisodeCardSkeleton from "../components/cards/EpisodeCardSkeleton";
 import LocationCardSkeleton from "../components/cards/LocationCardSkeleton";
 import Header from "../components/Header";
 
+import { characterDictionary } from "../utils/characterDictionary";
+
 export default function Home() {
     const { characters, loading: charactersLoading, error: charactersError } = useCharacters();
     const { episodes, loading: episodesLoading, error: episodesError } = useEpisodes();
@@ -112,8 +114,8 @@ export default function Home() {
                                               id={character.id}
                                               image={character.image}
                                               name={character.name}
-                                              status={character.status}
-                                              specie={character.species}
+                                              status={characterDictionary(character.status)}
+                                              specie={characterDictionary(character.species)}
                                               locationName={character.location.name}
                                           />
                                       ))}
