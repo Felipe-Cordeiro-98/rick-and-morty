@@ -116,7 +116,7 @@ export default function Home() {
                                               name={character.name}
                                               status={characterDictionary(character.status)}
                                               specie={characterDictionary(character.species)}
-                                              locationName={character.location.name}
+                                              originName={character.origin.name}
                                           />
                                       ))}
                         </div>
