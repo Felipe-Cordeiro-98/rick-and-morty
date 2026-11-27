@@ -9,7 +9,7 @@ import IconButton from "../ui/IconButton";
 import { useState } from "react";
 import IconLink from "../ui/IconLink";
 
-export default function CharacterCard({ id, image, name, status, specie, locationName }) {
+export default function CharacterCard({ id, image, name, status, specie, originName }) {
     const [isFavorite, setIsFavorite] = useState(false);
 
     return (
@@ -54,8 +54,8 @@ export default function CharacterCard({ id, image, name, status, specie, locatio
                     {/* location name */}
                     <div className="flex gap-1">
                         <img src={PlanetIcon} alt="" width={16} height={16} />
-                        <p className="truncate" title={locationName}>
-                            {locationName}
+                        <p className="truncate" title={originName}>
+                            {originName}
                         </p>
                     </div>
                 </div>
